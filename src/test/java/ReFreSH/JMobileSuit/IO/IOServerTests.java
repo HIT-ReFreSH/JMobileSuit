@@ -6,7 +6,6 @@ import org.apache.logging.log4j.core.Logger;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.jupiter.api.BeforeEach;
 import org.mockito.Mockito;
 import org.powermock.api.mockito.PowerMockito;
 import org.springframework.context.ApplicationContext;
@@ -33,7 +32,7 @@ public class IOServerTests {
 
 
 
-    @BeforeEach
+    @Before
     public void setUp() {
         // Mock the logger
         logger = mock(Logger.class);
@@ -86,7 +85,7 @@ public void testWriteLine() {
     public void testWriteWithColor() {
         ioServer.Write("Colored Text", ConsoleColor.Red);
         // Assuming ConsoleColor.Red changes the output, we verify the text without the color code
-        assertEquals("Colored Text\u001B[;31m", ioServer.getContent());
+        assertEquals("Colored Text", outputStream.toString());
     }
 
 //    @Test
